@@ -137,16 +137,16 @@ def main() -> None:
     plt.gcf().savefig(ASSET_DIR / "mcmc_trace.png", dpi=170, bbox_inches="tight")
     plt.close(plt.gcf())
 
-    plt.style.use("dark_background")
+    plt.style.use("default")
     figure, axes = plt.subplots(2, 2, figsize=(14, 10))
-    figure.patch.set_facecolor("#08111f")
+    figure.patch.set_facecolor("white")
     for axis in axes.flat:
-        axis.set_facecolor("#0d1b2a")
-        axis.grid(color="#29445f", alpha=0.35)
+        axis.set_facecolor("white")
+        axis.grid(color="#cbd5e1", alpha=0.55)
     display_index = test_posterior.index[-180:]
     axes[0, 0].plot(display_index, test_posterior.loc[display_index, "posterior_mean"], color="#54d6c7", label="Posterior mean")
     axes[0, 0].fill_between(display_index, test_posterior.loc[display_index, "lower"], test_posterior.loc[display_index, "upper"], color="#54d6c7", alpha=0.18, label="90 percent interval")
-    axes[0, 0].plot(display_index, parts["test"].loc[display_index, "target_return"], color="#afc4d8", alpha=0.6, label="Observed")
+    axes[0, 0].plot(display_index, parts["test"].loc[display_index, "target_return"], color="#475569", alpha=0.65, label="Observed")
     axes[0, 0].set_title("Posterior forecasts and realized returns", loc="left", weight="bold")
     axes[0, 0].legend(frameon=False)
 
@@ -169,13 +169,13 @@ def main() -> None:
     model_names = list(result["strategy_results"])
     sharpes = [result["strategy_results"][name]["sharpe_ratio"] for name in model_names]
     axes[1, 1].bar(model_names, sharpes, color=["#54d6c7", "#7aa2ff", "#f4b942", "#ff8a80"])
-    axes[1, 1].axhline(0, color="#afc4d8", linewidth=0.8)
+    axes[1, 1].axhline(0, color="#475569", linewidth=0.8)
     axes[1, 1].set_title("Test Sharpe comparison", loc="left", weight="bold")
     axes[1, 1].tick_params(axis="x", rotation=20)
     figure.suptitle("Bayesian uncertainty aware return prediction", fontsize=21, weight="bold", x=0.06, ha="left")
     figure.tight_layout(rect=(0, 0, 1, 0.96))
     for path in [ASSET_DIR / "real_market_dashboard.png", OUTPUT_DIR / "real_market_dashboard.png"]:
-        figure.savefig(path, dpi=180, bbox_inches="tight", facecolor=figure.get_facecolor())
+        figure.savefig(path, dpi=180, bbox_inches="tight", facecolor="white")
     plt.close(figure)
     print(json.dumps(result, indent=2))
 

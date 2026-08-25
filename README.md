@@ -10,9 +10,9 @@ This project compares deterministic and Bayesian return models using chronologic
 
 The study uses adjusted daily observations for SPY, QQQ, IWM, TLT, GLD, and VIX from Yahoo Finance. The model predicts the following SPY return using information available at the current close.
 
-Four MCMC chains produced 3200 retained posterior draws. Maximum R hat is 1.003, minimum bulk effective sample size exceeds 2100, and no divergences occurred. The 90 percent predictive interval covers 89.6 percent of untouched test observations.
+Four MCMC chains produced 3200 retained posterior draws. Maximum R hat is 1.003, minimum bulk effective sample size exceeds 2100, and no divergences occurred. The 90 percent predictive interval covers 89.5 percent of untouched test observations.
 
-The validation selected rule requires at least 70 percent posterior directional probability. During the test period it trades on only 2.4 percent of days. Its test Sharpe estimate is 0.65, compared with 0.13 for ridge regression and negative 0.22 for the tree model. Buy and hold SPY remains much stronger at 1.42.
+The validation selected rule requires at least 65 percent posterior directional probability. During the test period it trades on 9.1 percent of days. Its test Sharpe estimate is 0.57, compared with 0.13 for ridge regression and negative 0.22 for the tree model. Buy and hold SPY remains much stronger at 1.42.
 
 This result is preliminary. Sparse activity, one historical test window, and validation based rule selection require further robustness analysis.
 

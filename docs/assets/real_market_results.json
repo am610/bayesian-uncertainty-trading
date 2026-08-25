@@ -23,60 +23,60 @@
   ],
   "deterministic_test_forecasts": {
     "ridge": {
-      "root_mean_squared_error": 0.009432280383413339,
+      "root_mean_squared_error": 0.009432279434090453,
       "direction_accuracy": 0.5115151515151515,
-      "forecast_correlation": 0.06975076135384607
+      "forecast_correlation": 0.06975129904727549
     },
     "tree": {
-      "root_mean_squared_error": 0.0094185791199091,
+      "root_mean_squared_error": 0.009418580600662092,
       "direction_accuracy": 0.5224242424242425,
-      "forecast_correlation": 0.13209357860930776
+      "forecast_correlation": 0.1320927557796656
     }
   },
   "selected_bayesian_rule": {
-    "minimum_probability": 0.7,
+    "minimum_probability": 0.65,
     "threshold_bps": 0.0,
-    "validation_sharpe": 0.5041425088794382,
-    "validation_active_fraction": 0.17333333333333334
+    "validation_sharpe": 0.5900698565380678,
+    "validation_active_fraction": 0.2909090909090909
   },
   "bayesian_calibration": {
-    "interval_coverage": 0.8957575757575758,
-    "average_interval_width": 0.02773377145647542,
-    "mean_absolute_error": 0.006387842230390918,
-    "direction_accuracy": 0.5575757575757576
+    "interval_coverage": 0.8945454545454545,
+    "average_interval_width": 0.02775176352912781,
+    "mean_absolute_error": 0.006404661888605528,
+    "direction_accuracy": 0.5648484848484848
   },
   "strategy_results": {
     "bayesian_selective": {
-      "annual_return": 0.04701415139321563,
-      "annual_volatility": 0.07455424275313642,
-      "sharpe_ratio": 0.6522613442241271,
-      "maximum_drawdown": -0.0755116545741944,
-      "ending_wealth": 1.1623070004600253
+      "annual_return": 0.04904275292533278,
+      "annual_volatility": 0.0915841283013831,
+      "sharpe_ratio": 0.5677269341340782,
+      "maximum_drawdown": -0.12106839658667168,
+      "ending_wealth": 1.169695816279355
     },
     "ridge": {
-      "annual_return": 0.00924444841624239,
-      "annual_volatility": 0.1389786623901304,
-      "sharpe_ratio": 0.13499512445985676,
-      "maximum_drawdown": -0.15642621781692745,
-      "ending_wealth": 1.030583894898068
+      "annual_return": 0.009244390475081632,
+      "annual_volatility": 0.13897867122566823,
+      "sharpe_ratio": 0.13499471211706962,
+      "maximum_drawdown": -0.15642598946160102,
+      "ending_wealth": 1.0305837011989902
     },
     "tree": {
-      "annual_return": -0.03873610434400743,
-      "annual_volatility": 0.13701924515653413,
-      "sharpe_ratio": -0.2204284702650843,
-      "maximum_drawdown": -0.33037574075093,
-      "ending_wealth": 0.8786785839486397
+      "annual_return": -0.03873612876766086,
+      "annual_volatility": 0.1370192892634672,
+      "sharpe_ratio": -0.22042853927518313,
+      "maximum_drawdown": -0.3303771733065154,
+      "ending_wealth": 0.8786785108597385
     },
     "buy_hold_spy": {
-      "annual_return": 0.22298285946125307,
-      "annual_volatility": 0.1498541405365424,
-      "sharpe_ratio": 1.4182301041016,
-      "maximum_drawdown": -0.1875522626062267,
-      "ending_wealth": 1.932847726543363
+      "annual_return": 0.22298285946125174,
+      "annual_volatility": 0.14985413506983636,
+      "sharpe_ratio": 1.4182301529540213,
+      "maximum_drawdown": -0.1875522119641666,
+      "ending_wealth": 1.932847726543356
     }
   },
-  "bayesian_active_fraction": 0.024242424242424242,
-  "mcmc_max_rhat": 1.0033365966067098,
-  "mcmc_min_bulk_ess": 2136.453057135011,
+  "bayesian_active_fraction": 0.09090909090909091,
+  "mcmc_max_rhat": 1.0029249636831177,
+  "mcmc_min_bulk_ess": 2188.8603162111704,
   "mcmc_divergences": 0
 }

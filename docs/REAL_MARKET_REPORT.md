@@ -18,17 +18,17 @@ Four chains contain 800 retained samples each after 800 tuning iterations. Maxim
 
 ## Calibration
 
-The nominal 90 percent posterior predictive interval covers 89.6 percent of test returns. Its average width is 2.77 percent. Posterior mean direction accuracy is 55.8 percent.
+The nominal 90 percent posterior predictive interval covers 89.5 percent of test returns. Its average width is 2.78 percent. Posterior mean direction accuracy is 56.5 percent.
 
 ## Trading rule
 
-The model trades only when posterior directional probability and expected magnitude pass validation selected thresholds. Validation selects a 70 percent directional probability requirement and no additional expected return threshold beyond the separately applied transaction cost.
+The model trades only when posterior directional probability and expected magnitude pass validation selected thresholds. Validation selects a 65 percent directional probability requirement and no additional expected return threshold beyond the separately applied transaction cost.
 
-The rule is active on 17.3 percent of validation observations but only 2.4 percent of test observations. This sharp decline is evidence of distribution change and deserves direct investigation.
+The rule is active on 29.1 percent of validation observations but only 9.1 percent of test observations. This sharp decline is evidence of distribution change and deserves direct investigation.
 
 ## Initial results
 
-After three basis points per position change, the Bayesian selective strategy has a 4.70 percent annual return, 7.46 percent volatility, a 0.65 Sharpe estimate, and a 7.55 percent maximum drawdown.
+After three basis points per position change, the Bayesian selective strategy has a 4.90 percent annual return, 9.16 percent volatility, a 0.57 Sharpe estimate, and a 12.11 percent maximum drawdown.
 
 Ridge regression has a 0.13 Sharpe estimate. The tree model has a negative 0.22 estimate. Buy and hold SPY has a 1.42 estimate and substantially higher market exposure.
 

@@ -36,7 +36,7 @@ def build_uncertainty_surface() -> None:
     )
     figure.update_layout(
         title="Posterior confidence surface",
-        template="plotly_dark",
+        template="plotly_white",
         scene={
             "xaxis_title": "Expected next day return in basis points",
             "yaxis_title": "Posterior uncertainty in basis points",
@@ -83,7 +83,7 @@ def build_forecast_animation() -> None:
     )
     figure.update_layout(
         title="Animated walk forward posterior forecast",
-        template="plotly_dark",
+        template="plotly_white",
         xaxis={"title": "Decision date", "range": [dates.min(), dates.max()]},
         yaxis={"title": "Next day return in percent", "range": [-5, 5]},
         updatemenus=[
