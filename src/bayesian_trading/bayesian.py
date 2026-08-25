@@ -53,7 +53,7 @@ def fit_bayesian_regression(
             draws=draws,
             tune=tune,
             chains=chains,
-            cores=min(chains, 4),
+            cores=1,
             random_seed=seed,
             target_accept=0.92,
             progressbar=False,
@@ -132,4 +132,3 @@ def uncertainty_aware_positions(
     positions.loc[positive] = 1.0
     positions.loc[negative] = -1.0
     return positions
-

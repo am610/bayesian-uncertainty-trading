@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 
-FEATURE_COLUMNS = [
+BASE_FEATURE_COLUMNS = [
     "return_1",
     "momentum_5",
     "momentum_20",
@@ -14,6 +14,17 @@ FEATURE_COLUMNS = [
     "volume_score_20",
     "drawdown_60",
 ]
+
+CONTEXT_FEATURE_COLUMNS = [
+    "qqq_return_1",
+    "iwm_return_1",
+    "tlt_return_1",
+    "gld_return_1",
+    "vix_level",
+    "vix_change_5",
+]
+
+FEATURE_COLUMNS = BASE_FEATURE_COLUMNS + CONTEXT_FEATURE_COLUMNS
 
 
 def build_features(price_frame: pd.DataFrame) -> pd.DataFrame:
@@ -68,3 +79,24 @@ def chronological_partitions(
         "test": frame.iloc[validation_end:].copy(),
     }
 
+
+def build_market_features(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Combine SPY predictors with causal cross asset and volatility context."""
+
+    required = {"SPY", "QQQ", "IWM", "TLT", "GLD", "^VIX"}
+    missing = required.difference(frames)
+    if missing:
+        raise ValueError(f"Missing required symbols: {sorted(missing)}")
+    base = build_features(frames["SPY"][["close", "volume"]])
+    context = pd.DataFrame(index=base.index)
+    for symbol, name in [
+        ("QQQ", "qqq_return_1"),
+        ("IWM", "iwm_return_1"),
+        ("TLT", "tlt_return_1"),
+        ("GLD", "gld_return_1"),
+    ]:
+        context[name] = frames[symbol]["close"].pct_change()
+    vix = frames["^VIX"]["close"]
+    context["vix_level"] = vix / 100.0
+    context["vix_change_5"] = vix.pct_change(5)
+    return base.join(context, how="inner").dropna()
