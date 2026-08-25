@@ -22,9 +22,23 @@ This result is preliminary. Sparse activity, one historical test window, and val
 
 ## Interactive visuals
 
-1. [Animated posterior forecast](docs/assets/animated_posterior_forecast.html)
-2. [Interactive three dimensional uncertainty surface](docs/assets/uncertainty_surface_3d.html)
-3. [MCMC trace plot](docs/assets/mcmc_trace.png)
+The previews below open the fully interactive versions. The live charts support playback, rotation, zoom, and hover inspection.
+
+### Animated posterior forecast
+
+[![Animated posterior forecast preview](docs/assets/animated_posterior_forecast_preview.gif)](https://am610.github.io/bayesian-uncertainty-trading/assets/animated_posterior_forecast.html)
+
+[Open the live animated forecast](https://am610.github.io/bayesian-uncertainty-trading/assets/animated_posterior_forecast.html)
+
+### Three dimensional uncertainty surface
+
+[![Three dimensional uncertainty surface preview](docs/assets/uncertainty_surface_3d_preview.png)](https://am610.github.io/bayesian-uncertainty-trading/assets/uncertainty_surface_3d.html)
+
+[Open the live uncertainty surface](https://am610.github.io/bayesian-uncertainty-trading/assets/uncertainty_surface_3d.html)
+
+### MCMC diagnostics
+
+![MCMC trace plot](docs/assets/mcmc_trace.png)
 
 ## Robustness result
 

@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
 from scipy.stats import norm
 
 
@@ -47,6 +49,26 @@ def build_uncertainty_surface() -> None:
     )
     for path in [ASSET_DIR / "uncertainty_surface_3d.html", OUTPUT_DIR / "uncertainty_surface_3d.html"]:
         figure.write_html(path, include_plotlyjs="cdn", full_html=True)
+
+    preview = plt.figure(figsize=(10, 6), facecolor="white")
+    axis = preview.add_subplot(111, projection="3d")
+    surface = axis.plot_surface(
+        expected_grid,
+        uncertainty_grid,
+        confidence,
+        cmap="viridis",
+        linewidth=0,
+        antialiased=True,
+    )
+    axis.set_title("Posterior confidence surface", pad=18, fontsize=15)
+    axis.set_xlabel("Expected return in basis points", labelpad=10)
+    axis.set_ylabel("Posterior uncertainty in basis points", labelpad=10)
+    axis.set_zlabel("Directional confidence", labelpad=8)
+    axis.view_init(elev=27, azim=135)
+    preview.colorbar(surface, ax=axis, shrink=0.68, pad=0.1, label="Directional confidence")
+    preview.tight_layout()
+    preview.savefig(ASSET_DIR / "uncertainty_surface_3d_preview.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(preview)
 
 
 def build_forecast_animation() -> None:
@@ -98,6 +120,37 @@ def build_forecast_animation() -> None:
     )
     for path in [ASSET_DIR / "animated_posterior_forecast.html", OUTPUT_DIR / "animated_posterior_forecast.html"]:
         figure.write_html(path, include_plotlyjs="cdn", full_html=True)
+
+    preview_figure, preview_axis = plt.subplots(figsize=(10, 5.4), facecolor="white")
+    preview_figure.subplots_adjust(left=0.1, right=0.97, bottom=0.16, top=0.86)
+
+    def draw_preview(frame_number: int) -> None:
+        preview_axis.clear()
+        location = frame_locations[min(frame_number, len(frame_locations) - 1)]
+        visible = predictions.iloc[: location + 1]
+        preview_axis.fill_between(
+            visible.index,
+            visible["lower"] * 100,
+            visible["upper"] * 100,
+            color="#54d6c7",
+            alpha=0.17,
+            label="90 percent interval",
+        )
+        preview_axis.plot(visible.index, visible["target_return"] * 100, color="#9fb3c8", linewidth=1, label="Observed return")
+        preview_axis.plot(visible.index, visible["posterior_mean"] * 100, color="#18a999", linewidth=2, label="Posterior mean")
+        preview_axis.axhline(0, color="#d6dee8", linewidth=1)
+        preview_axis.set_xlim(dates.min(), dates.max())
+        preview_axis.set_ylim(-5, 5)
+        preview_axis.set_title("Animated walk forward posterior forecast", fontsize=15, pad=12)
+        preview_axis.set_xlabel("Decision date")
+        preview_axis.set_ylabel("Next day return in percent")
+        preview_axis.grid(color="#edf1f5", linewidth=0.8)
+        preview_axis.legend(loc="upper left", frameon=False, ncol=3)
+        preview_axis.spines[["top", "right"]].set_visible(False)
+
+    preview_animation = FuncAnimation(preview_figure, draw_preview, frames=len(frame_locations), interval=110)
+    preview_animation.save(ASSET_DIR / "animated_posterior_forecast_preview.gif", writer=PillowWriter(fps=9), dpi=90)
+    plt.close(preview_figure)
 
 
 if __name__ == "__main__":
