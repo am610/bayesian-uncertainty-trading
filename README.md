@@ -1,5 +1,9 @@
 # Bayesian Uncertainty Trading
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/am610/bayesian-uncertainty-trading/blob/main/notebooks/01_bayesian_uncertainty_trading.ipynb)
+
+[Open the interactive research gallery](https://am610.github.io/bayesian-uncertainty-trading/)
+
 Can calibrated predictive uncertainty improve return forecasts and trading decisions during changing market conditions?
 
 This project compares deterministic and Bayesian return models using chronological evaluation. The strategy may abstain when expected return is too small relative to posterior uncertainty and implementation costs.

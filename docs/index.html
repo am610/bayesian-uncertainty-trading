@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayesian Uncertainty Trading</title>
+  <style>
+    :root { color-scheme: light; --ink: #172033; --muted: #5f6b7a; --line: #dce3ea; --accent: #087f8c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+    main { width: min(1180px, 92vw); margin: 0 auto; padding: 64px 0 80px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 4.6rem); line-height: 1.02; margin: 0 0 20px; letter-spacing: -0.04em; }
+    h2 { font-size: 1.7rem; margin-top: 56px; }
+    p { max-width: 820px; color: var(--muted); }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 32px 0; }
+    .fact { border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .fact strong { display: block; color: var(--accent); font-size: 1.75rem; }
+    img, iframe { width: 100%; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    iframe { height: 720px; }
+    a { color: var(--accent); }
+    .note { border-left: 4px solid #ef8354; padding: 4px 0 4px 18px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Bayesian uncertainty aware trading</h1>
+  <p>A reproducible study of whether posterior uncertainty can improve next day return decisions through selective abstention.</p>
+  <div class="facts">
+    <div class="fact"><strong>1.002</strong>maximum R hat</div>
+    <div class="fact"><strong>0</strong>MCMC divergences</div>
+    <div class="fact"><strong>89.3%</strong>test interval coverage</div>
+    <div class="fact"><strong>0.64</strong>selective test Sharpe estimate</div>
+  </div>
+  <p class="note">The central limitation is conditional calibration. The model trades only in high VIX conditions, where nominal 90 percent intervals cover about 80 percent of observations.</p>
+  <h2>Real market result</h2>
+  <img src="assets/real_market_dashboard.png" alt="Bayesian model dashboard">
+  <h2>Robustness and distribution shift</h2>
+  <img src="assets/robustness_dashboard.png" alt="Robustness dashboard">
+  <h2>Animated posterior forecast</h2>
+  <iframe src="assets/animated_posterior_forecast.html" title="Animated posterior forecast"></iframe>
+  <h2>Three dimensional uncertainty surface</h2>
+  <iframe src="assets/uncertainty_surface_3d.html" title="Three dimensional uncertainty surface"></iframe>
+  <p><a href="https://github.com/am610/bayesian-uncertainty-trading">View code and research documentation on GitHub</a></p>
+</main>
+</body>
+</html>
