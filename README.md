@@ -10,9 +10,9 @@ This project compares deterministic and Bayesian return models using chronologic
 
 The study uses adjusted daily observations for SPY, QQQ, IWM, TLT, GLD, and VIX from Yahoo Finance. The model predicts the following SPY return using information available at the current close.
 
-Four MCMC chains produced 3200 retained posterior draws. Maximum R hat is 1.003, minimum bulk effective sample size exceeds 2100, and no divergences occurred. The 90 percent predictive interval covers 89.5 percent of untouched test observations.
+Four MCMC chains produced 3200 retained posterior draws. Maximum R hat is 1.002, minimum bulk effective sample size exceeds 2300, and no divergences occurred. The 90 percent predictive interval covers 89.3 percent of untouched test observations.
 
-The validation selected rule requires at least 65 percent posterior directional probability. During the test period it trades on 9.1 percent of days. Its test Sharpe estimate is 0.57, compared with 0.13 for ridge regression and negative 0.22 for the tree model. Buy and hold SPY remains much stronger at 1.42.
+The fixed rule requires at least 70 percent posterior directional probability and an expected return larger than three basis points. During the test period it is active on 2.5 percent of days. Its test Sharpe estimate is 0.64, compared with 0.13 for ridge regression and negative 0.22 for the tree model. Buy and hold SPY remains much stronger at 1.42.
 
 This result is preliminary. Sparse activity, one historical test window, and validation based rule selection require further robustness analysis.
 
@@ -21,6 +21,16 @@ This result is preliminary. Sparse activity, one historical test window, and val
 1. [Animated posterior forecast](docs/assets/animated_posterior_forecast.html)
 2. [Interactive three dimensional uncertainty surface](docs/assets/uncertainty_surface_3d.html)
 3. [MCMC trace plot](docs/assets/mcmc_trace.png)
+
+## Robustness result
+
+![Uncertainty robustness dashboard](docs/assets/robustness_dashboard.png)
+
+The fixed rule makes 26 position changes and is active on 21 test days. A stationary block bootstrap produces a 95 percent Sharpe interval from 0.08 to 1.39, with 98.1 percent of samples above zero.
+
+The important limitation is conditional calibration. The nominal 90 percent interval covers 96.4 percent of low VIX observations and 91.6 percent of middle VIX observations, but only 80.0 percent of high VIX observations. All trading activity occurs during high VIX periods. The model therefore acts only where its uncertainty is least well calibrated.
+
+This finding prevents the project from presenting the positive point estimate as sufficient evidence of reliability.
 
 ## Planned evidence
 

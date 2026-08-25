@@ -1,0 +1,63 @@
+{
+  "selected_probability": 0.7,
+  "base_trade_count": 26,
+  "base_active_days": 21,
+  "base_active_fraction": 0.025454545454545455,
+  "bootstrap_sharpe_interval_95": [
+    0.08196065947074734,
+    1.3944950792052628
+  ],
+  "bootstrap_probability_positive_sharpe": 0.981,
+  "largest_standardized_feature_shifts": {
+    "momentum_20": 0.17367444056596038,
+    "drawdown_60": 0.14262988729305476,
+    "gld_return_1": 0.09011378191168755,
+    "momentum_5": 0.08041105883936854,
+    "vix_level": 0.07258785809022149,
+    "tlt_return_1": 0.050884643377442036
+  },
+  "volatility_regimes": [
+    {
+      "regime": "Low VIX",
+      "observations": 275,
+      "active_fraction": 0.0,
+      "interval_coverage": 0.9636363636363636,
+      "average_interval_width": 0.027708016880016853,
+      "mean_absolute_error": 0.00479762622799026,
+      "direction_accuracy": 0.5490909090909091,
+      "annual_return": 0.0,
+      "annual_volatility": 0.0,
+      "sharpe_ratio": null,
+      "maximum_drawdown": 0.0,
+      "ending_wealth": 1.0
+    },
+    {
+      "regime": "Middle VIX",
+      "observations": 275,
+      "active_fraction": 0.0,
+      "interval_coverage": 0.9163636363636364,
+      "average_interval_width": 0.027617352362506526,
+      "mean_absolute_error": 0.005613230561721152,
+      "direction_accuracy": 0.5345454545454545,
+      "annual_return": 0.0,
+      "annual_volatility": 0.0,
+      "sharpe_ratio": null,
+      "maximum_drawdown": 0.0,
+      "ending_wealth": 1.0
+    },
+    {
+      "regime": "High VIX",
+      "observations": 275,
+      "active_fraction": 0.07636363636363637,
+      "interval_coverage": 0.8,
+      "average_interval_width": 0.02777486212696125,
+      "mean_absolute_error": 0.008785728250783175,
+      "direction_accuracy": 0.5963636363636363,
+      "annual_return": 0.14588463704146037,
+      "annual_volatility": 0.12913056192246122,
+      "sharpe_ratio": 1.1170318526914103,
+      "maximum_drawdown": -0.07551165453809683,
+      "ending_wealth": 1.16021553726769
+    }
+  ]
+}

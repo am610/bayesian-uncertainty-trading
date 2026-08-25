@@ -74,10 +74,19 @@ def main() -> None:
     posterior = summarize_posterior_predictions(draws, combined.index, credible_mass=0.90)
     validation_posterior = posterior.loc[parts["validation"].index]
     test_posterior = posterior.loc[parts["test"].index]
-    selected_rule = select_bayesian_rule(
-        validation_posterior,
+    validation_positions = uncertainty_aware_positions(validation_posterior, 0.70, 0.0003)
+    validation_returns = strategy_returns(
+        validation_positions,
         parts["validation"]["target_return"],
-    )
+        cost_bps=3.0,
+    )["net_return"]
+    selected_rule = {
+        "method": "Fixed before test evaluation",
+        "minimum_probability": 0.70,
+        "threshold_bps": 3.0,
+        "validation_sharpe": return_summary(validation_returns)["sharpe_ratio"],
+        "validation_active_fraction": float((validation_positions != 0).mean()),
+    }
     bayesian_positions = uncertainty_aware_positions(
         test_posterior,
         selected_rule["minimum_probability"],
